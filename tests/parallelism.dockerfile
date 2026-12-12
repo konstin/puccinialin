@@ -12,7 +12,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --preview --frozen --no-install-project
 
 COPY src src
-COPY README.md ./
+COPY README.md license-mit license-apache ./
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --preview --frozen
