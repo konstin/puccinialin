@@ -10,7 +10,7 @@ docker build -f parallelism.dockerfile -t puccinialin-parallelism ..
 docker run --rm -i puccinialin-parallelism /bin/bash -c '
   set -uo pipefail
   for _ in $(seq 1 4); do
-    uv run python -c "from puccinialin import setup_rust; setup_rust(\"foo\")" &
+    uv run --preview python -c "from puccinialin import setup_rust; setup_rust(\"foo\")" &
   done
   wait
 ' 2>&1 | tee /tmp/puccinialin-parallel-output.log
