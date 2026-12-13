@@ -47,7 +47,7 @@ jobs:
       - run: uv build
       - name: Smoke Test
         run: |
-          uv venv -p 3.9
+          uv venv -p 3.10
           uv pip install puccinialin --find-links ./dist/
           uv run python -m puccinialin --help
           .venv/bin/puccinialize
