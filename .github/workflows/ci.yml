@@ -8,6 +8,7 @@ env:
 
 jobs:
   test:
+    name: test (${{ matrix.os }}, ${{ matrix.python }})
     strategy:
       fail-fast: false
       matrix:
@@ -18,11 +19,14 @@ jobs:
           - macos-latest
           # Windows x86_64
           - windows-latest
-        python_version: ["3.9", "3.14", "pypy@3.11", "graalpy@3.12"]
+        python: ["minimum python", "3.14", "pypy@3.11", "graalpy@3.12"]
+        include:
+          - python: minimum python
+            version: "3.9"
         exclude:
           # GraalPy's ctypes on Windows doesn't support the calls filelock uses
           - os: windows-latest
-            python_version: "graalpy@3.12"
+            python: "graalpy@3.12"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -30,7 +34,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
       - name: Bootstrap Rust
-        run: uv run -p ${{ matrix.python_version }} python -m puccinialin
+        run: uv run -p ${{ matrix.version || matrix.python }} python -m puccinialin
 
   lint:
     runs-on: ubuntu-latest
