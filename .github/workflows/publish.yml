@@ -12,6 +12,8 @@ env:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      INPUT_VERSION: ${{ inputs.version }}
     environment:
       name: pypi
       url: https://pypi.org/p/puccinialin
@@ -27,7 +29,6 @@ jobs:
       - name: Verify version matches pyproject.toml
         run: |
           PYPROJECT_VERSION=$(grep '^version = ' pyproject.toml | sed 's/version = "\(.*\)"/\1/')
-          INPUT_VERSION="${{ inputs.version }}"
           INPUT_VERSION_CLEAN="${INPUT_VERSION#v}"
           if [ "$PYPROJECT_VERSION" != "$INPUT_VERSION_CLEAN" ]; then
             echo "Error: Version mismatch"
@@ -38,11 +39,25 @@ jobs:
           echo "Version check passed: $PYPROJECT_VERSION"
       - name: Check tag doesn't exist
         run: |
-          if git rev-parse "${{ inputs.version }}" >/dev/null 2>&1; then
-            echo "Tag already exists: ${{ inputs.version }}"
+          if git rev-parse "$INPUT_VERSION" >/dev/null 2>&1; then
+            echo "Tag already exists: $INPUT_VERSION"
             exit 1
           fi
-          echo "Tag check passed: ${{ inputs.version }} does not exist yet"
+          echo "Tag check passed: $INPUT_VERSION does not exist yet"
+      # TODO: Avoid manually stitching together the release notes from Changelog.md.
+      - name: Extract release notes
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+
+          version = os.environ["INPUT_VERSION"].removeprefix("v")
+          changelog = Path("Changelog.md").read_text(encoding="utf-8")
+          _, _, section = changelog.partition(f"\n## {version}\n")
+          notes, _, _ = section.partition("\n## ")
+          if not notes.strip():
+              raise SystemExit(f"No release notes for {version} in Changelog.md")
+          Path(os.environ["RUNNER_TEMP"], "release-notes.md").write_text(notes.strip("\n") + "\n", encoding="utf-8")
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
       - run: uv build
       - name: Smoke Test
@@ -53,6 +68,6 @@ jobs:
           .venv/bin/puccinialize
       - run: uv publish --check-url https://pypi.org/simple/
       - name: Create release
-        run: gh release create ${{ inputs.version }} --title ${{ inputs.version }}
+        run: gh release create "$INPUT_VERSION" --title "$INPUT_VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
