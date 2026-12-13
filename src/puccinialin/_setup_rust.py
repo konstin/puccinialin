@@ -26,11 +26,11 @@ def download_rustup(
     """Download `rustup-init` for the correct target."""
     from secrets import token_hex
 
-    import httpx
+    import httpx2
     from tqdm.auto import tqdm
 
     print(f"Downloading rustup-init from {url}", file=file)
-    client = httpx.Client(timeout=60)
+    client = httpx2.Client(timeout=60)
     response = client.head(url)
     total_size = int(response.headers.get("content-length", 0))
     # Transactional write

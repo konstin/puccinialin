@@ -9,7 +9,9 @@ authors = [
 requires-python = ">=3.10"
 dependencies = [
     "filelock>=3.19.1,<5.0.0",
-    "httpx>=0.28.1,<0.29",
+    "httpx2>=2.14.0,<3; implementation_name != 'graalpy' or python_version >= '3.13'",
+    # GraalPy 3.12 lacks the peer certificate chain APIs required by truststore since httpx2 2.3.
+    "httpx2>=2.2.0,<2.3; implementation_name == 'graalpy' and python_version < '3.13'",
     "platformdirs>=4.3.6,<5",
     "tqdm>=4.67.1,<5",
 ]
@@ -35,5 +37,3 @@ dev = [
 [tool.uv]
 preview-features = true
 exclude-newer = "3 days"
-# Include the eMudhra trust-store security fix released inside the cooldown.
-exclude-newer-package = { certifi = "2026-10-20T02:24:17Z" }
