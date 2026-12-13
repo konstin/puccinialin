@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.15
+
+- Drop Python 3.9 support ([#52](https://github.com/konstin/puccinialin/pull/52))
+- Drop GraalPy 3.12 support ([#62](https://github.com/konstin/puccinialin/pull/62))
+- Migrate to httpx2 ([#53](https://github.com/konstin/puccinialin/pull/53))
+- Allow filelock 4 ([#50](https://github.com/konstin/puccinialin/pull/50))
+
 ## 0.1.14
 
 - Respect `RUSTUP_UPDATE_ROOT` when downloading rustup-init ([#44](https://github.com/konstin/puccinialin/pull/44))
