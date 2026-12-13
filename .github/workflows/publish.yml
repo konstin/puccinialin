@@ -44,6 +44,7 @@ jobs:
             exit 1
           fi
           echo "Tag check passed: $INPUT_VERSION does not exist yet"
+      # TODO: Avoid manually stitching together the release notes from Changelog.md.
       - name: Extract release notes
         shell: python
         run: |
