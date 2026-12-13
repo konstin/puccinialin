@@ -19,7 +19,7 @@ jobs:
           - macos-latest
           # Windows x86_64
           - windows-latest
-        python: ["minimum python", "latest python version", "pypy@3.11", "graalpy@3.12"]
+        python: ["minimum python", "latest python version", "pypy@3.12", "graalpy@3.12"]
         include:
           - python: latest python version
             version: "3.15"
