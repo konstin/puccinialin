@@ -9,7 +9,9 @@ authors = [
 requires-python = ">=3.10"
 dependencies = [
     "filelock>=3.19.1,<5.0.0",
-    "httpx2>=2.14.0,<3",
+    "httpx2>=2.14.0,<3; implementation_name != 'graalpy'",
+    # httpx2 2.3 switched to truststore, which needs peer certificate chain APIs missing on GraalPy.
+    "httpx2>=2.2.0,<2.3; implementation_name == 'graalpy'",
     "platformdirs>=4.3.6,<5",
     "tqdm>=4.67.1,<5",
 ]

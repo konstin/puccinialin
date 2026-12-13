@@ -2,9 +2,12 @@ version = 1
 revision = 5
 requires-python = ">=3.10"
 resolution-markers = [
-    "python_full_version >= '3.12' and sys_platform == 'emscripten'",
-    "python_full_version == '3.11.*' or (python_full_version >= '3.12' and sys_platform != 'emscripten')",
-    "python_full_version < '3.11'",
+    "python_full_version >= '3.12' and implementation_name != 'graalpy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and implementation_name == 'graalpy' and sys_platform == 'emscripten'",
+    "(python_full_version == '3.11.*' and implementation_name != 'graalpy') or (python_full_version >= '3.12' and implementation_name != 'graalpy' and sys_platform != 'emscripten')",
+    "(python_full_version == '3.11.*' and implementation_name == 'graalpy') or (python_full_version >= '3.12' and implementation_name == 'graalpy' and sys_platform != 'emscripten')",
+    "python_full_version < '3.11' and implementation_name != 'graalpy'",
+    "python_full_version < '3.11' and implementation_name == 'graalpy'",
 ]
 
 [options]
@@ -23,6 +26,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/19/14/2c5dd9f512b66549ae92767a9c7b330ae88e1932ca57876909410251fe13/anyio-4.13.0.tar.gz", hash = "sha256:334b70e641fd2221c1505b3890c69882fe4a2df910cba14d97019b90b24439dc", size = 231622, upload-time = "2026-03-24T12:59:09.671Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/da/42/e921fccf5015463e32a3cf6ee7f980a6ed0f395ceeaa45060b61d86486c2/anyio-4.13.0-py3-none-any.whl", hash = "sha256:08b310f9e24a9594186fd75b4f73f4a4152069e3853f1ed8bfbf58369f4ad708", size = 114353, upload-time = "2026-03-24T12:59:08.246Z" },
+]
+
+[[package]]
+name = "certifi"
+version = "2026.11.20"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz", hash = "sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e", size = 128901, upload-time = "2026-11-20T23:37:49.522Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl", hash = "sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f", size = 127913, upload-time = "2026-11-20T23:37:48.117Z" },
 ]
 
 [[package]]
@@ -66,10 +78,28 @@ wheels = [
 
 [[package]]
 name = "httpcore2"
+version = "2.2.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.12' and implementation_name == 'graalpy' and sys_platform == 'emscripten'",
+    "(python_full_version == '3.11.*' and implementation_name == 'graalpy') or (python_full_version >= '3.12' and implementation_name == 'graalpy' and sys_platform != 'emscripten')",
+    "python_full_version < '3.11' and implementation_name == 'graalpy'",
+]
+dependencies = [
+    { name = "certifi" },
+    { name = "h11" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1a/7e/8ab39aab1d392845b6512009a9be57d24a5bd4ec7a22d02e513d0645e7a8/httpcore2-2.2.0.tar.gz", hash = "sha256:10e0e142f1ecc1c1cb2a9ebbce82e57f16169f61d163ea336abf36799e89294b", size = 63533, upload-time = "2026-05-17T05:29:55.836Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/39/22/64de17e7956e8c002f7558ed667d924c2a288344aeff4bd8ff5dc5fdb70b/httpcore2-2.2.0-py3-none-any.whl", hash = "sha256:ce859f268bf8d34fa2d7753e09e4dd5194f557e1b3038439b68a89b2999572fa", size = 79288, upload-time = "2026-05-17T05:29:52.56Z" },
+]
+
+[[package]]
+name = "httpcore2"
 version = "2.14.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version < '3.11'",
+    "python_full_version < '3.11' and implementation_name != 'graalpy'",
 ]
 dependencies = [
     { name = "h11" },
@@ -85,7 +115,7 @@ name = "httpcore2"
 version = "2.18.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version == '3.11.*' or (python_full_version >= '3.12' and sys_platform != 'emscripten')",
+    "(python_full_version == '3.11.*' and implementation_name != 'graalpy') or (python_full_version >= '3.12' and implementation_name != 'graalpy' and sys_platform != 'emscripten')",
 ]
 dependencies = [
     { name = "h11" },
@@ -98,10 +128,30 @@ wheels = [
 
 [[package]]
 name = "httpx2"
+version = "2.2.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.12' and implementation_name == 'graalpy' and sys_platform == 'emscripten'",
+    "(python_full_version == '3.11.*' and implementation_name == 'graalpy') or (python_full_version >= '3.12' and implementation_name == 'graalpy' and sys_platform != 'emscripten')",
+    "python_full_version < '3.11' and implementation_name == 'graalpy'",
+]
+dependencies = [
+    { name = "anyio" },
+    { name = "certifi" },
+    { name = "httpcore2", version = "2.2.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "idna" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f4/aa/c3119de1aa7ad870a01aaddbf3bc3445ed9a681c31d45e3838fd8b7bc155/httpx2-2.2.0.tar.gz", hash = "sha256:f3428d59b1752b8f5629826277262fb4d65e3a683f48af8a5b16c4d012e0b801", size = 80477, upload-time = "2026-05-17T05:29:57.376Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/be/e0/e0a52596c14194e428c20de4903f4abec38c0dfb5364d20f1d4a2b6266ef/httpx2-2.2.0-py3-none-any.whl", hash = "sha256:12347ebd2daeaefd50b529359778fff767082a09c5826752c963e71269722ff0", size = 74083, upload-time = "2026-05-17T05:29:54.543Z" },
+]
+
+[[package]]
+name = "httpx2"
 version = "2.14.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version < '3.11'",
+    "python_full_version < '3.11' and implementation_name != 'graalpy'",
 ]
 dependencies = [
     { name = "anyio", marker = "sys_platform != 'emscripten'" },
@@ -120,8 +170,8 @@ name = "httpx2"
 version = "2.18.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.12' and sys_platform == 'emscripten'",
-    "python_full_version == '3.11.*' or (python_full_version >= '3.12' and sys_platform != 'emscripten')",
+    "python_full_version >= '3.12' and implementation_name != 'graalpy' and sys_platform == 'emscripten'",
+    "(python_full_version == '3.11.*' and implementation_name != 'graalpy') or (python_full_version >= '3.12' and implementation_name != 'graalpy' and sys_platform != 'emscripten')",
 ]
 dependencies = [
     { name = "anyio", marker = "sys_platform != 'emscripten'" },
@@ -169,8 +219,9 @@ version = "0.1.14"
 source = { editable = "." }
 dependencies = [
     { name = "filelock" },
-    { name = "httpx2", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "httpx2", version = "2.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "httpx2", version = "2.2.0", source = { registry = "https://pypi.org/simple" }, marker = "implementation_name == 'graalpy'" },
+    { name = "httpx2", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and implementation_name != 'graalpy'" },
+    { name = "httpx2", version = "2.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' and implementation_name != 'graalpy'" },
     { name = "platformdirs" },
     { name = "tqdm" },
 ]
